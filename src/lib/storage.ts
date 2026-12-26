@@ -134,9 +134,28 @@ export function loadState(): LedgerState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createSeedState();
-    const parsed = JSON.parse(raw) as LedgerState;
-    if (!parsed.accounts || !Array.isArray(parsed.transactions)) return createSeedState();
-    return parsed;
+    const parsed = JSON.parse(raw) as Partial<LedgerState>;
+    const seed = createSeedState();
+    if (!Array.isArray(parsed.accounts) || !Array.isArray(parsed.transactions)) {
+      return seed;
+    }
+    return {
+      ...seed,
+      ...parsed,
+      accounts: parsed.accounts,
+      categories: Array.isArray(parsed.categories) ? parsed.categories : seed.categories,
+      rules: Array.isArray(parsed.rules) ? parsed.rules : [],
+      transactions: parsed.transactions,
+      budgets: Array.isArray(parsed.budgets) ? parsed.budgets : [],
+      goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+      recurring: Array.isArray(parsed.recurring) ? parsed.recurring : [],
+      groups: Array.isArray(parsed.groups) ? parsed.groups : [],
+      debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+      outbox: Array.isArray(parsed.outbox) ? parsed.outbox : [],
+      pin_hash: typeof parsed.pin_hash === "string" ? parsed.pin_hash : "",
+      mode: parsed.mode === "api" ? "api" : "local",
+      token: typeof parsed.token === "string" ? parsed.token : null,
+    };
   } catch {
     return createSeedState();
   }

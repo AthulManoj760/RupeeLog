@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiCloudOff, FiDownload, FiMoon, FiRefreshCw, FiSettings, FiSun } from "react-icons/fi";
 import { AppLockScreen } from "./components/AppLockScreen";
 import { BottomNav } from "./components/BottomNav";
@@ -22,6 +22,7 @@ import {
   apiDeleteGoal,
   apiDeleteRecurring,
   apiDeleteTransaction,
+  apiDeleteUserAccount,
   apiDownloadExport,
   apiRunRecurringDue,
   apiSyncOutbox,
@@ -162,10 +163,13 @@ export default function App() {
     [state.transactions, state.categories]
   );
 
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
   // Sync outbox whenever back online in API mode
   useEffect(() => {
     if (!isOnline || state.mode !== "api" || !state.token || state.outbox.length === 0) return;
-    apiSyncOutbox(state).then(({ syncedCount, failedCount, remaining }) => {
+    apiSyncOutbox(stateRef.current).then(({ syncedCount, failedCount, remaining }) => {
       if (syncedCount > 0 || failedCount > 0) {
         setState((prev) => ({
           ...prev,
@@ -176,13 +180,13 @@ export default function App() {
         }));
         if (syncedCount > 0) {
           flash(`Synced ${syncedCount} offline ${syncedCount === 1 ? "entry" : "entries"}`);
-          void hydrateFromApi(state.token!);
+          if (stateRef.current.token) void hydrateFromApi(stateRef.current.token);
         } else if (failedCount > 0) {
           flash(`${failedCount} queued ${failedCount === 1 ? "entry" : "entries"} failed validation`);
         }
       }
     });
-  }, [isOnline, state.mode, state.token, state.outbox.length, flash, hydrateFromApi, state]);
+  }, [isOnline, state.mode, state.token, state.outbox.length, flash, hydrateFromApi]);
 
   const handleAuthenticated = (user: UserProfile, token: string | null, mode: "local" | "api") => {
     setState((prev) => ({ ...prev, user, token, mode }));
@@ -847,7 +851,6 @@ export default function App() {
         onDeleteAllData={async () => {
           if (state.mode === "api" && state.token && isOnline) {
             try {
-              const { apiDeleteUserAccount } = await import("./lib/api");
               await apiDeleteUserAccount(state.token);
             } catch (err) {
               handleApiError(err, "Server delete failed");
