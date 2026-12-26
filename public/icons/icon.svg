@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0A0A0C"/>
+  <circle cx="256" cy="256" r="184" stroke="#FAFAFA" stroke-width="10" stroke-opacity="0.9"/>
+  <circle cx="256" cy="256" r="160" stroke="#FAFAFA" stroke-width="3" stroke-dasharray="10 14" stroke-opacity="0.4"/>
+  <text x="256" y="272" text-anchor="middle" dominant-baseline="central" fill="#FAFAFA" font-family="Georgia, 'Playfair Display', serif" font-size="220" font-weight="600">₹</text>
+</svg>
