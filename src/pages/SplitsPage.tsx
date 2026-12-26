@@ -124,7 +124,7 @@ export function SplitsPage({
         {activeGroup && summary && (
           <div className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-lg font-semibold">{activeGroup.name}</h2>
+              <h2 className="text-lg font-bold tracking-tight">{activeGroup.name}</h2>
               <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400">
                 {activeGroup.members.length} members
               </span>
@@ -136,7 +136,7 @@ export function SplitsPage({
                 Simplified — Who owes whom
               </h3>
               {summary.transfers.length === 0 ? (
-                <p className="text-xs italic font-serif text-neutral-400 py-2">All settled up.</p>
+                <p className="text-xs text-neutral-400 py-2">All settled up.</p>
               ) : (
                 <div className="space-y-2">
                   {summary.transfers.map((tr, idx) => (
@@ -146,7 +146,7 @@ export function SplitsPage({
                     >
                       <div className="text-xs">
                         <strong>{tr.from_name}</strong> owes <strong>{tr.to_name}</strong>{" "}
-                        <span className="font-serif font-semibold tabular-nums">
+                        <span className="font-bold tabular-nums">
                           {formatINR(tr.amount_paise)}
                         </span>
                       </div>
@@ -285,7 +285,7 @@ export function SplitsPage({
 
       {/* Lent & Borrowed Ledger */}
       <section className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 space-y-4">
-        <h2 className="font-serif text-lg font-semibold">Lent & Borrowed Ledger</h2>
+        <h2 className="text-lg font-bold tracking-tight">Lent & Borrowed Ledger</h2>
 
         <form
           onSubmit={(e) => {
@@ -355,7 +355,7 @@ export function SplitsPage({
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-serif font-semibold text-sm tabular-nums">
+                  <span className="font-bold text-sm tabular-nums">
                     {formatINR(d.amount_paise)}
                   </span>
                   {upiLink && !d.settled && (
@@ -390,7 +390,7 @@ export function SplitsPage({
                 <FiX className="w-4 h-4" />
               </button>
             </div>
-            <p className="font-serif text-3xl font-semibold tabular-nums">{formatINR(qrModal.amount)}</p>
+            <p className="text-3xl font-extrabold tracking-tight tabular-nums">{formatINR(qrModal.amount)}</p>
             <div className="inline-flex p-4 rounded-2xl bg-white border border-neutral-200 mx-auto">
               <QRCodeSVG value={qrModal.link} size={184} level="M" fgColor="#0a0a0c" bgColor="#ffffff" />
             </div>

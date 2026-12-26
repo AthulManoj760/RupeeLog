@@ -13,7 +13,7 @@ export function CategoryChart({ items, subtitle = "Ranked spending by category" 
     <div className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 flex flex-col">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-serif font-semibold text-neutral-950 dark:text-neutral-50">
+          <h3 className="text-sm font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
             Top Categories
           </h3>
           <p className="text-[11px] text-neutral-500 dark:text-neutral-400">{subtitle}</p>
@@ -25,7 +25,7 @@ export function CategoryChart({ items, subtitle = "Ranked spending by category" 
 
       {items.length === 0 ? (
         <div className="flex-1 flex items-center justify-center py-10 text-center">
-          <p className="text-xs text-neutral-400 italic font-serif">
+          <p className="text-xs text-neutral-400">
             No expenses recorded for this period.
           </p>
         </div>
@@ -47,7 +47,7 @@ export function CategoryChart({ items, subtitle = "Ranked spending by category" 
                       {item.share_pct}%
                     </span>
                   </div>
-                  <span className="text-xs font-serif font-semibold text-neutral-950 dark:text-neutral-50 tabular-nums shrink-0">
+                  <span className="text-xs font-bold text-neutral-950 dark:text-neutral-50 tabular-nums shrink-0">
                     {formatINR(item.amount_paise)}
                   </span>
                 </div>

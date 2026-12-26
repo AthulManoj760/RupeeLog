@@ -412,10 +412,10 @@ export default function App() {
         <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 flex items-center justify-center shrink-0">
-              <span className="font-serif text-lg font-semibold">₹</span>
+              <span className="text-lg font-extrabold">₹</span>
             </div>
             <div className="min-w-0">
-              <h1 className="font-serif text-lg font-semibold leading-tight truncate">
+              <h1 className="text-lg font-bold tracking-tight leading-tight truncate">
                 {PAGE_TITLES[activeTab]}
               </h1>
               <p className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">

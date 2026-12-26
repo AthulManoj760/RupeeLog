@@ -53,7 +53,7 @@ export function HomePage({
             </span>
           </div>
 
-          <p className="font-serif text-4xl font-semibold tracking-tight tabular-nums my-4">
+          <p className="text-4xl font-extrabold tracking-tight tabular-nums my-4">
             {formatINR(netWorthPaise)}
           </p>
 
@@ -67,7 +67,7 @@ export function HomePage({
           <span className="text-[10px] uppercase tracking-[0.22em] text-neutral-500 font-medium">
             Safe to spend today
           </span>
-          <p className="font-serif text-3xl font-semibold tracking-tight tabular-nums text-neutral-950 dark:text-neutral-50 my-3">
+          <p className="text-3xl font-bold tracking-tight tabular-nums text-neutral-950 dark:text-neutral-50 my-3">
             {formatINR(planning.safe_to_spend_today_paise)}
           </p>
           <p className="text-[11px] text-neutral-500 leading-relaxed tabular-nums">
@@ -116,7 +116,7 @@ export function HomePage({
       {planning.budgets.length > 0 && (
         <section className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-serif font-semibold text-neutral-950 dark:text-neutral-50">
+            <h2 className="text-sm font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
               Monthly Budgets
             </h2>
             <button
@@ -151,7 +151,7 @@ export function HomePage({
       {/* Savings Goals */}
       <section className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-serif font-semibold text-neutral-950 dark:text-neutral-50 inline-flex items-center gap-2">
+          <h2 className="text-sm font-bold tracking-tight text-neutral-950 dark:text-neutral-50 inline-flex items-center gap-2">
             <FiTarget className="w-4 h-4" /> Savings Goals
           </h2>
           <button

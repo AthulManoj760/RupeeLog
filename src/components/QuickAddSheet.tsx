@@ -274,7 +274,7 @@ export function QuickAddSheet({
       <div className="w-full sm:max-w-lg bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800 rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="font-serif text-lg font-semibold text-neutral-950 dark:text-neutral-50">
+            <h2 className="text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
               {editingTxn ? "Edit Entry" : "Add to Ledger"}
             </h2>
             <p className="text-[11px] text-neutral-500">All values stored in exact integer paise</p>
@@ -341,7 +341,7 @@ export function QuickAddSheet({
                   <span className="font-medium text-sm text-neutral-950 dark:text-neutral-50">
                     {preview.merchant}
                   </span>
-                  <span className="font-serif text-lg font-semibold tabular-nums text-neutral-950 dark:text-neutral-50">
+                  <span className="text-lg font-bold tracking-tight tabular-nums text-neutral-950 dark:text-neutral-50">
                     {preview.kind === "income" ? "+" : "−"}
                     {formatINR(preview.amount_paise)}
                   </span>

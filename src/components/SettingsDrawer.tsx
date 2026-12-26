@@ -102,7 +102,7 @@ export function SettingsDrawer({
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
       <div className="w-full max-w-md bg-white dark:bg-[#0e0e11] border-l border-neutral-200 dark:border-neutral-800 h-full overflow-y-auto p-6 space-y-7">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-xl font-semibold text-neutral-950 dark:text-neutral-50">
+          <h2 className="text-xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
             Settings & Trust
           </h2>
           <button

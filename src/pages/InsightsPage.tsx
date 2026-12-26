@@ -59,7 +59,7 @@ export function InsightsPage({
           <span className="text-[10px] uppercase tracking-[0.22em] text-neutral-400 dark:text-neutral-600">
             Ask Your Ledger · Code Maths Only
           </span>
-          <h2 className="font-serif text-xl font-semibold mt-1">
+          <h2 className="text-xl font-bold tracking-tight mt-1">
             Query your history in plain English
           </h2>
         </div>
@@ -114,12 +114,12 @@ export function InsightsPage({
       <section className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-lg font-semibold">Monthly Summary</h2>
+            <h2 className="text-lg font-bold tracking-tight">Monthly Summary</h2>
             <p className="text-[11px] text-neutral-500">
               {formatMonth(summary.curMonth)} vs {formatMonth(summary.prevMonth)}
             </p>
           </div>
-          <span className="font-serif text-base font-semibold tabular-nums">
+          <span className="text-base font-bold tracking-tight tabular-nums">
             {formatINR(summary.current_total_paise)}
           </span>
         </div>
@@ -155,7 +155,7 @@ export function InsightsPage({
       {/* Recurring Rules / Upcoming Bills */}
       <section className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-base font-semibold inline-flex items-center gap-2">
+          <h2 className="text-base font-bold tracking-tight inline-flex items-center gap-2">
             <FiRepeat className="w-4 h-4" /> Recurring Bills
           </h2>
           <button
@@ -177,7 +177,7 @@ export function InsightsPage({
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="font-serif font-semibold tabular-nums">{formatINR(r.amount_paise)}</span>
+                <span className="font-bold tabular-nums">{formatINR(r.amount_paise)}</span>
                 <button
                   type="button"
                   onClick={() => onToggleRecurring(r.id, !r.active)}

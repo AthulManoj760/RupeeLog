@@ -117,9 +117,9 @@ export function AuthPage({ theme, onToggleTheme, onAuthenticated }: AuthPageProp
       <div className="w-full max-w-[400px] bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800 rounded-3xl p-8 shadow-xl shadow-neutral-950/5 dark:shadow-black/80">
         <div className="text-center mb-8">
           <div className="w-14 h-14 rounded-2xl bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 flex items-center justify-center mx-auto mb-4">
-            <span className="font-serif text-3xl font-semibold">₹</span>
+            <span className="text-3xl font-extrabold">₹</span>
           </div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-neutral-950 dark:text-neutral-50">
+          <h1 className="text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-neutral-50">
             RupeeLog
           </h1>
           <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 mt-1">

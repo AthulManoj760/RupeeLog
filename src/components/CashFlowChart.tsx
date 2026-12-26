@@ -35,7 +35,7 @@ export function CashFlowChart({ data, theme }: CashFlowChartProps) {
     <div className="rounded-2xl bg-white dark:bg-[#0e0e11] border border-neutral-200 dark:border-neutral-800/90 p-5 flex flex-col">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-serif font-semibold text-neutral-950 dark:text-neutral-50">
+          <h3 className="text-sm font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
             Monthly Cash Flow
           </h3>
           <p className="text-[11px] text-neutral-500 dark:text-neutral-400">

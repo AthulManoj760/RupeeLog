@@ -32,7 +32,7 @@ export function AppLockScreen({ pinHash, onUnlock }: AppLockScreenProps) {
         <div className="w-12 h-12 rounded-2xl bg-neutral-950 dark:bg-white text-white dark:text-neutral-950 flex items-center justify-center mx-auto mb-4">
           <FiLock className="w-5 h-5" />
         </div>
-        <h1 className="font-serif text-xl font-semibold text-neutral-950 dark:text-neutral-50">
+        <h1 className="text-xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
           RupeeLog Locked
         </h1>
         <p className="text-xs text-neutral-500 mt-1 mb-5">Enter your 4-digit passcode</p>

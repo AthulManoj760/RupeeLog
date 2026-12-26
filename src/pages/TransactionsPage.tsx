@@ -77,7 +77,7 @@ export function TransactionsPage({
 
       {groups.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-800 py-14 text-center">
-          <p className="font-serif italic text-neutral-400">No matching entries found</p>
+          <p className="text-sm font-medium text-neutral-400">No matching entries found</p>
           <p className="text-[11px] text-neutral-400 mt-1">Tap + below to record a transaction</p>
         </div>
       ) : (
@@ -143,7 +143,7 @@ export function TransactionsPage({
 
                         <div className="flex items-center gap-2 shrink-0">
                           <span
-                            className={`font-serif text-base font-semibold tabular-nums ${
+                            className={`text-base font-bold tracking-tight tabular-nums ${
                               isIncome
                                 ? "text-neutral-950 dark:text-white"
                                 : "text-neutral-600 dark:text-neutral-300"

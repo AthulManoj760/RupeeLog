@@ -49,7 +49,7 @@ export function AccountsStrip({ accounts, onManage }: AccountsStripProps) {
               <p className="text-xs text-neutral-600 dark:text-neutral-300 truncate font-medium">
                 {acc.name}
               </p>
-              <p className="text-lg font-serif font-semibold text-neutral-950 dark:text-neutral-50 tabular-nums mt-0.5">
+              <p className="text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-50 tabular-nums mt-0.5">
                 {formatINR(acc.current_balance_paise)}
               </p>
               <p className="text-[10px] text-neutral-400 dark:text-neutral-500 mt-1 tabular-nums">
